@@ -1,0 +1,28 @@
+{
+  "name": "ogachow",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muizz98/OgaChow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/muizz98/OgaChow/issues"
+  },
+  "homepage": "https://github.com/muizz98/OgaChow#readme",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6",
+    "nodemon": "^3.1.14"
+  }
+}
