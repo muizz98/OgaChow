@@ -17,7 +17,7 @@ const createUser = async (req, res) => {
     }
 
 // hash the password before saving it to the database
-    const hashedPassword = await bcryptjs.hash(password, 3);
+    const hashedPassword = await bcrypt.hash(password, 8);
 
 // Create user
     const newUser = new userModel({ username, email, password: hashedPassword, phone });
@@ -39,7 +39,7 @@ const loginUser = async (req, res) => {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
 
-    const isMatch = await bcryptjs.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password, user.password);
     if (!isMatch) {
       return res.status(400).json({ message: 'Invalid credentials' });
     }
