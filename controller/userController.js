@@ -4,7 +4,7 @@ const userModel = require('../model/userModel');
 // Create a new user
 const createUser = async (req, res) => {
   try {
-    const { username, email, password } = req.body;
+    const { username, email, password, phone } = req.body;
 
     const ExistingUser = await userModel.findOne({ email });
     if (ExistingUser) {
@@ -20,7 +20,7 @@ const createUser = async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 3);
 
 // Create user
-    const newUser = new userModel({ username, email, password: hashedPassword });
+    const newUser = new userModel({ username, email, password: hashedPassword, phone });
     await newUser.save();
     res.status(201).json({ message: 'User created successfully', User: newUser });
   } catch (error) {
